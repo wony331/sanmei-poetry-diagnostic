@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三美译诗诊断台 · Poetry Three-Beauties Diagnostic</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">三</div>
+        <div>
+          <h1>三美译诗诊断台</h1>
+          <p>把许渊冲的「意美 · 音美 · 形美」拆成可检查的诊断系统</p>
+        </div>
+      </div>
+      <div class="header-tag">译后诊断 · 不代写</div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 左栏：输入区 -->
+    <section class="panel input-panel">
+      <div class="panel-title">
+        <span class="step">1</span>
+        <h2>选诗与贴入译文</h2>
+      </div>
+
+      <label class="field-label" for="poem-select">选择古诗</label>
+      <select id="poem-select" class="select"></select>
+
+      <div class="original-wrap">
+        <div class="field-label">原诗</div>
+        <div id="original" class="original"></div>
+        <p id="rhyme-note" class="rhyme-note"></p>
+      </div>
+
+      <label class="field-label" for="translation">你的英译（每行一句，与原诗对齐）</label>
+      <textarea id="translation" class="translation" rows="8" placeholder="在此贴入你的英译初稿……&#10;每行一句，便于逐句诊断韵脚与句长。"></textarea>
+
+      <div class="actions">
+        <button id="btn-diagnose" class="btn primary">开始诊断</button>
+        <button id="btn-sample" class="btn">填入示例译文</button>
+        <button id="btn-clear" class="btn ghost">清空</button>
+      </div>
+
+      <div class="how">
+        <h3>它是怎么判断的</h3>
+        <ul>
+          <li><b>意美</b>：核对原诗核心意象是否落地，逐词族比对，标出缺失。</li>
+          <li><b>音美</b>：检查押韵句是否同韵，并给出同韵候选词；附音节节奏。</li>
+          <li><b>形美</b>：比对行数与句长整齐度，先对齐形式再谈美。</li>
+        </ul>
+        <p class="how-note">只给证据与候选，不整首重写——改不改，决定权在你。</p>
+      </div>
+    </section>
+
+    <!-- 右栏：报告区 -->
+    <section class="panel report-panel">
+      <div class="panel-title">
+        <span class="step">2</span>
+        <h2>三美诊断报告</h2>
+      </div>
+      <div id="report" class="report">
+        <div class="empty">选好诗、贴入译文，点「开始诊断」即可看到三美评分卡。</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>三美译诗诊断台 · 课程项目原型</span>
+    <span>意象词族 + 韵脚规则引擎 · 纯前端离线可运行</span>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
